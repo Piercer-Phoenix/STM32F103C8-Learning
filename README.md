@@ -1,0 +1,1 @@
+Contains my work for the STM32F103C8 chip on a blue pill board, contains peripheral-wise folder structure, where All work on a peripheral for this chip, goes into  that folder along with its documents. Any code which operates using 2 or more peripherals often go into the one playing the major role. 
