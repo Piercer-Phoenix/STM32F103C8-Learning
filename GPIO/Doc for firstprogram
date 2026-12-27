@@ -1,0 +1,24 @@
+doc for firstprogram.c
+
+Notes on GPIO:
+-> The pins can be defined as either input or output. 
+
+-> If it is configured it into output, You can select the speed of the output pin in the options of 2mhz,10mhz, and 50mhz output. 
+
+-> They can be configured into either General purpose push-pull or general purpose open-drain. Push- pull is a mode where the pin can be set as either 1 or 0. The normal mode of operation for someone coming from AVR. 
+
+-> if you wish to use the PWM feature and generate a waveform using any of the timers, you will have to set the mode of the pin to alternal function push-pull mode, if not, the LED will show abnormal outputs. 
+
+-> The ODR (Output Data register) will be used to control the voltage at the pin, and if you want to avoid a read-write-modify event, you can use the BSRR(Bit set/reset register) to perform atomic operations and change the output voltages at the pin. 
+
+-> The configuration low/high registers are used to individually configure the functionality of the pin(input/output) and configure what kind of input/output it is.
+
+
+
+Order of things for this code:
+1) Define macros for the RCC apb2 enable register and GPIO's config low register. 
+2) Enable the IO B port 
+3) Setting the 0th pin to output 10mhz 
+4) in the main function, set the 0th bit of IOB port's ODR register to 1. 
+
+-> The expected output of this code will be that the led connected to the B0 will light up. Just light up, not blink or anything else. 
