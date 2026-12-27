@@ -1,0 +1,26 @@
+This document is just to give one an idea about the basics of a STM32 chip and it's features and things to understand before moving to other content. 
+
+** A basic rundown of how different this chip is from my previous 8-bit MCU experience**
+
+-> The clock isn't just one simple thing which oscillates at a fixed rate, it is a configurable tree with 3 different sources to choose from, and 3 different buses to configure. 
+
+-> The 3 clock sources to drive the SYSCLK are:
+1) HSI
+2) HSE
+3) PLL
+
+Of these three PLL isn't really a clock course per-se because it is kind of a peripheral which takes the HSI or the HSE as input and outputs the clock signal by a multiple of the input, which is configurable. 
+
+-> The reason why PLL isn't really a "source" of clock is because PLL is just taking an HSE or HSI clock signal as an input and multiplying it by a multiple 1-16 and using the resulting clock signal to drive the SYSCLK. 
+
+-> Other than the 3 clocks mentioned above, there is the LSI(Low speed internal) and LSE(Lower speed External), which are used for some specific peripherals and they cannot be used to drive the SYSCLK. 
+
+-> The selected clock source is used to drive a clock signal SYSCLK which is fed into the AHB prescaler and is sampled onto the AHB bus. which feeds some peripherals like the USB, etc directly and feeds into the APB1 and APB2 prescalers which drive the PCLK1 and PCLK2 clock signals, which feed most of the peripherals of the MCU. 
+
+-> The different peripherals are fed by different buses, like APB1 serves a specific set of peripherals than APB2 and both these are sampled from AHB. 
+
+-> There is a RCC unit peripheral which controls the clocks for a peripherals, lets us configure the prescaler for AHB, APB1, APB2 and USB,etc. It also allows us to reset a peripheral which runs on a bus, like we can reset tim2 from the apb1 clock reset register, which resets the peripheral and its register values to its described value from the reference manual. 
+
+NOTE: The reference manual doesn't apply to all devices, especially in the case of the blue-pill board. The blue pill is a medium-density device so it doesn't have peripherals like the basic timers or the general purpose timers tim9 to tim14. Always check the type of board you are using, and check if you really have the peripheral before committing to write the code for it. 
+
+-> So, the flow for any stm32 application will begin with clock configuration and RCC enabling the peripherals in question. 
