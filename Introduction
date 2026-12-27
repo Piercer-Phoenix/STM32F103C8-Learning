@@ -24,3 +24,10 @@ Of these three PLL isn't really a clock course per-se because it is kind of a pe
 NOTE: The reference manual doesn't apply to all devices, especially in the case of the blue-pill board. The blue pill is a medium-density device so it doesn't have peripherals like the basic timers or the general purpose timers tim9 to tim14. Always check the type of board you are using, and check if you really have the peripheral before committing to write the code for it. 
 
 -> So, the flow for any stm32 application will begin with clock configuration and RCC enabling the peripherals in question. 
+
+-> The reference manuals gives us the information about all the registers of a peripherals, and tells us the offset value of the registers and their default reset values. 
+But what is the offset value? 
+The offset value will be the one described in the memory map, and you have to define the specific peripheral you wish to program and use its base address, that is what the offsets are for. 
+
+-> For example, the reference manual has the functional descriptions and register descriptions for a group of actual peripherals like the general purpose timers, but the actual timer you wish to program has to be selected from the register map by selecting its base address and you have to use the given offsets from there. 
+
